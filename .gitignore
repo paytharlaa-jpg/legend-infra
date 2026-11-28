@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw 3D downloads (compressed copies live in public/models)
+/models/raw
+
+# local-only
+/photos
+/.claude

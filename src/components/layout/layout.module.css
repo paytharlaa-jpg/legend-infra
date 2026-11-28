@@ -1,0 +1,338 @@
+/* ───────── Header ───────── */
+.header {
+  position: fixed;
+  z-index: 100;
+  top: 16px;
+  left: 50%;
+  width: calc(100% - 32px);
+  max-width: 1400px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 10px 10px 22px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(251, 248, 241, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 40px rgba(22, 19, 14, 0.08);
+  transition: transform 0.8s var(--ease), background 0.5s var(--ease);
+}
+.header.hide {
+  transform: translate(-50%, -140%);
+}
+.header.scrolled {
+  background: rgba(251, 248, 241, 0.82);
+}
+.header.isOpen {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ivory);
+}
+.brand {
+  display: flex;
+}
+.navInline {
+  display: flex;
+  gap: 34px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.navInline a {
+  position: relative;
+  padding: 4px 0;
+}
+.navInline a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold-deep);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease);
+}
+.navInline a:hover::after,
+.navInline a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.isOpen .navInline {
+  opacity: 0;
+  pointer-events: none;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.talk {
+  padding: 12px 22px;
+}
+.burger {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  position: relative;
+}
+.burger span {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.6s var(--ease);
+}
+.burger span:first-child {
+  top: 18px;
+}
+.burger span:last-child {
+  top: 26px;
+}
+.isOpen .burger span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+.isOpen .burger span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+@media (max-width: 980px) {
+  .navInline {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .talk {
+    display: none;
+  }
+}
+
+/* ───────── Menu overlay ───────── */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--ink);
+  color: var(--ivory);
+  clip-path: inset(0 0 100% 0);
+}
+.menuInner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 40px;
+  padding: 120px var(--pad) 60px;
+}
+.menuNav {
+  display: flex;
+  flex-direction: column;
+}
+.menuLink {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.6vh, 68px);
+  line-height: 1.08;
+}
+.menuLink span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  transition: color 0.4s, transform 0.6s var(--ease);
+}
+.menuLink small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.menuLink:hover span {
+  color: var(--gold-light);
+  transform: translateX(14px);
+}
+.menuSide {
+  display: grid;
+  gap: 28px;
+  font-size: 18px;
+}
+.menuSide a:hover {
+  color: var(--gold-light);
+}
+@media (max-width: 820px) {
+  .menuInner {
+    grid-template-columns: 1fr;
+    align-content: end;
+  }
+  .menuSide {
+    font-size: 15px;
+    gap: 16px;
+  }
+}
+
+/* ───────── Footer ───────── */
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(100px, 16vh, 180px);
+}
+.footCta {
+  max-width: 1100px;
+}
+.footCta h2 {
+  margin: 22px 0 40px;
+}
+.footBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.footGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-top: clamp(80px, 12vh, 140px);
+  padding-top: 48px;
+  border-top: 1px solid var(--line-light);
+}
+.footGrid ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 10px;
+  color: rgba(251, 248, 241, 0.75);
+}
+.footGrid a:hover {
+  color: var(--gold-light);
+}
+.footNote {
+  margin-top: 22px;
+  max-width: 40ch;
+  color: rgba(251, 248, 241, 0.55);
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 15vw;
+  line-height: 0.8;
+  white-space: nowrap;
+  text-align: center;
+  margin-top: 60px;
+  color: transparent;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-deep) 70%, transparent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.9;
+}
+.wordmark span {
+  display: block;
+}
+.legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  padding-bottom: 28px;
+  font-size: 13px;
+  color: rgba(251, 248, 241, 0.45);
+}
+@media (max-width: 820px) {
+  .footGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────── WhatsApp float ───────── */
+.wa {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 80;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(156, 122, 46, 0.4);
+  transition: transform 0.5s var(--ease);
+}
+.wa:hover {
+  transform: scale(1.08) rotate(-6deg);
+}
+.wa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  animation: ping 2.4s var(--ease) infinite;
+}
+@keyframes ping {
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ───────── Preloader ───────── */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--ink);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+}
+.loaderInner {
+  text-align: center;
+}
+.loaderWord {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 140px);
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.loaderWord span {
+  display: inline-block;
+}
+.loaderWord em {
+  color: var(--gold-light);
+}
+.loaderSub {
+  margin-top: 18px;
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.loaderLine {
+  width: min(320px, 60vw);
+  height: 1px;
+  margin: 34px auto 0;
+  background: rgba(251, 248, 241, 0.15);
+  position: relative;
+}
+.loaderLine i {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.loaderCount {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(251, 248, 241, 0.5);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,114 @@
+.wrap {
+  position: relative;
+  z-index: 3; /* above the 3D canvas and the hero it overlaps */
+  height: 420vh;
+  margin-top: -100vh; /* overlaps the hero's final screen; hidden until it takes over */
+  visibility: hidden;
+  background: var(--ink);
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.grid {
+  width: 94vw;
+  height: 84vh;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1.2vw;
+  will-change: transform;
+}
+.cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  will-change: transform, opacity;
+}
+.cell img {
+  object-fit: cover;
+}
+.center {
+  z-index: 2;
+  transform-origin: 50% 50%;
+}
+/* full-screen opening frame, shared with the hero's final frame */
+.handoff {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+}
+.cover img {
+  object-fit: cover;
+}
+.intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--ivory);
+  background: linear-gradient(0deg, rgba(14, 12, 9, 0.6), rgba(14, 12, 9, 0.25));
+  padding: 0 var(--pad);
+}
+.intro h2 {
+  font-size: clamp(56px, 9vw, 170px);
+  line-height: 0.86;
+  max-width: 10ch;
+  margin: 0 auto;
+}
+.index {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+}
+.gold {
+  color: var(--gold);
+}
+.outro {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 3vh;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--ivory);
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+.outro p {
+  opacity: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 54px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (max-width: 820px) {
+  .wrap {
+    height: 320vh;
+  }
+  .grid {
+    width: 96vw;
+    height: 70vh;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+  }
+  .outro p {
+    font-size: 22px;
+  }
+}

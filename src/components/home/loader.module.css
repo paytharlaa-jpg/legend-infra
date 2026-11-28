@@ -1,0 +1,50 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--ink);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+  clip-path: inset(0 0 0 0);
+}
+.inner {
+  width: min(560px, 84vw);
+}
+.word {
+  display: flex;
+  gap: 0.25em;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 10vw, 120px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.word span {
+  display: inline-block;
+}
+.gold {
+  color: var(--gold);
+}
+.line {
+  height: 2px;
+  margin: 22px 0 14px;
+  background: rgba(251, 248, 241, 0.14);
+  overflow: hidden;
+}
+.line > div {
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 241, 0.6);
+  font-variant-numeric: tabular-nums;
+}
