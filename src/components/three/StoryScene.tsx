@@ -191,7 +191,7 @@ function Rig({ prog }: { prog: Progress }) {
 }
 
 /* ───────── site pieces ───────── */
-function Hoarding() {
+export function Hoarding() {
   const mat = useMemo(() => {
     const cv = document.createElement("canvas");
     cv.width = 1024;

@@ -48,7 +48,10 @@ export function RisingBuilding({
   scaffold = true,
   outlier,
   glow,
+  edge = true,
 }: {
+  /** false hides the rectangular gold finishing line (when the scene draws its own) */
+  edge?: boolean;
   /** 0..1 night glow of the finished facade (windows light up) */
   glow?: (p: number) => number;
   name: string;
@@ -176,7 +179,7 @@ export function RisingBuilding({
     built.frameTop.constant = baseY + hFrame;
     built.frameBottom.constant = -(baseY + hFin);
     built.skel.visible = hFrame - hFin > 0.05;
-    built.edge.visible = hFin > 0.2 && hFin < size.y - 0.3;
+    built.edge.visible = edge && hFin > 0.2 && hFin < size.y - 0.3;
     built.edge.position.y = hFin;
   });
 

@@ -37,3 +37,14 @@ export function RiseSection() {
     </Pinned>
   );
 }
+
+export function TimelapseSection() {
+  return (
+    <Pinned scene="timelapse" height="460vh" camera={{ position: [-92, 34, 128], fov: 34 }}>
+      <Copy range="0.02,0.24" title="Month 03." gold="Ground broken." body="Foundations cast and the core begins to climb." />
+      <Copy range="0.3,0.52" side="right" title="Month 09." gold="Topping out." body="Floor after floor, day after day — the frame reaches its full height." />
+      <Copy range="0.6,0.82" title="Month 18." gold="Sealed in glass." body="The facade follows the frame up — lights start coming on at night." />
+      <Copy range="0.9,1" side="right" title="Month 24." gold="Handed over." body="On time, on budget, built to last." />
+    </Pinned>
+  );
+}

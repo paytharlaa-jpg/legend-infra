@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Hero from "@/components/home/Hero";
+import BlueprintHero from "@/components/home/BlueprintHero";
 import HomeShell from "@/components/home/HomeShell";
 import GridZoom from "@/components/home/GridZoom";
-import { DumpSection, CraneSection, RiseSection } from "@/components/home/Sections";
+import { DumpSection, CraneSection, RiseSection, TimelapseSection } from "@/components/home/Sections";
 import { ImageStory, Duo } from "@/components/home/Gallery";
 import { ImageRows, DriftQuote } from "@/components/home/Extra";
 import { Marquee } from "@/components/sections/Static";
@@ -17,7 +17,7 @@ export default async function Home() {
   return (
     <>
       <HomeShell />
-      <Hero />
+      <BlueprintHero />
       <GridZoom />
       <DumpSection />
       <ImageStory />
@@ -43,6 +43,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      <TimelapseSection />
       <RiseSection />
       <DriftQuote />
       <Duo />

@@ -61,7 +61,7 @@ function Lawns() {
 }
 
 /** Instanced street trees along every road. */
-function Trees() {
+function Trees({ clear = 0 }: { clear?: number }) {
   const { trunks, crowns } = useMemo(() => {
     const r = seeded(19);
     const pts: [number, number, number][] = [];
@@ -76,6 +76,7 @@ function Trees() {
     along(70, "z", 12);
     ROADS_Z.forEach((z) => (along(z, "z", -12), along(z, "z", 12)));
     ROADS_X.forEach((x) => (along(x, "x", -12), along(x, "x", 12)));
+    if (clear) for (let i = pts.length - 1; i >= 0; i--) if (Math.hypot(pts[i][0], pts[i][1]) < clear) pts.splice(i, 1);
     const trunkG = new THREE.CylinderGeometry(0.22, 0.32, 3.2, 6);
     trunkG.translate(0, 1.6, 0);
     const crownG = new THREE.IcosahedronGeometry(2.4, 1);
@@ -100,7 +101,7 @@ function Trees() {
     trunks.castShadow = crowns.castShadow = true;
     crowns.receiveShadow = true;
     return { trunks, crowns };
-  }, []);
+  }, [clear]);
   return (
     <group>
       <primitive object={trunks} />
@@ -110,13 +111,14 @@ function Trees() {
 }
 
 /** Street lights on the cross roads, glowing at night. */
-function CrossLights({ night }: { night: () => number }) {
+function CrossLights({ night, clear = 0 }: { night: () => number; clear?: number }) {
   const { poles, heads, mat } = useMemo(() => {
     const pts: [number, number][] = [];
     for (let t = -300; t <= 300; t += 32) {
       ROADS_X.forEach((x) => pts.push([x + 8, t]));
       ROADS_Z.forEach((z) => pts.push([t, z + 8]));
     }
+    if (clear) for (let i = pts.length - 1; i >= 0; i--) if (Math.hypot(pts[i][0], pts[i][1]) < clear) pts.splice(i, 1);
     const poleG = new THREE.CylinderGeometry(0.12, 0.16, 9, 6);
     poleG.translate(0, 4.5, 0);
     const headG = new THREE.BoxGeometry(1.6, 0.25, 0.5);
@@ -131,7 +133,7 @@ function CrossLights({ night }: { night: () => number }) {
       heads.setMatrixAt(i, M);
     });
     return { poles, heads, mat };
-  }, []);
+  }, [clear]);
   useFrame(() => (mat.emissiveIntensity = night() * 4));
   return (
     <group>
@@ -141,30 +143,39 @@ function CrossLights({ night }: { night: () => number }) {
   );
 }
 
-export function Neighborhood({ prog, night }: { prog: Progress; night: (p: number) => number }) {
+/** `clear`: drop trees/lamps within this radius of the plot (keeps an orbiting camera from flying through them); `villas`: show the residential row. */
+export function Neighborhood({ prog, night, clear = 0, villas = true, towers = true }: { prog: Progress; night: (p: number) => number; clear?: number; villas?: boolean; towers?: boolean }) {
   const one = () => 1;
   const glow = (p: number) => night(p) * 0.75;
   return (
     <group>
       <Roads />
       <Lawns />
-      <Trees />
-      <CrossLights night={() => night(prog.p)} />
+      <Trees clear={clear} />
+      <CrossLights night={() => night(prog.p)} clear={clear} />
 
       {/* residential row across the main road */}
-      <Prop name="villa" height={10} outlier={6} position={[-70, 0, 128]} rotation={Math.PI} />
-      <Prop name="villa" height={10} outlier={6} position={[0, 0, 132]} rotation={Math.PI} />
-      <Prop name="villa" height={10} outlier={6} position={[70, 0, 128]} rotation={Math.PI} />
+      {villas && (
+        <>
+          <Prop name="villa" height={10} outlier={6} position={[-70, 0, 128]} rotation={Math.PI} />
+          <Prop name="villa" height={10} outlier={6} position={[0, 0, 132]} rotation={Math.PI} />
+          <Prop name="villa" height={10} outlier={6} position={[70, 0, 128]} rotation={Math.PI} />
+        </>
+      )}
 
       {/* a neighbour going up on the west block */}
       <Prop name="under-construction" height={30} position={[-180, 0, 10]} rotation={0.4} tint={0.7} />
       <Prop name="mobile-crane" height={26} position={[-160, 0, 40]} rotation={1.2} />
 
       {/* finished towers around the site, lit at night */}
-      <RisingBuilding name="skyscraper" height={92} prog={prog} frame={one} finished={one} glow={glow} scaffold={false} position={[185, 0, -40]} rotation={0.6} />
-      <RisingBuilding name="skyscraper" height={74} prog={prog} frame={one} finished={one} glow={glow} scaffold={false} position={[175, 0, 120]} rotation={2.2} />
-      <RisingBuilding name="skyscraper" height={104} prog={prog} frame={one} finished={one} glow={glow} scaffold={false} position={[-40, 0, -200]} rotation={1.4} />
-      <RisingBuilding name="skyscraper" height={84} prog={prog} frame={one} finished={one} glow={glow} scaffold={false} position={[-200, 0, -190]} rotation={2.8} />
+      {towers && (
+        <>
+          <RisingBuilding name="skyscraper" height={92} prog={prog} frame={one} finished={one} glow={glow} scaffold={false} position={[185, 0, -40]} rotation={0.6} />
+          <RisingBuilding name="skyscraper" height={74} prog={prog} frame={one} finished={one} glow={glow} scaffold={false} position={[175, 0, 120]} rotation={2.2} />
+          <RisingBuilding name="skyscraper" height={104} prog={prog} frame={one} finished={one} glow={glow} scaffold={false} position={[-40, 0, -200]} rotation={1.4} />
+          <RisingBuilding name="skyscraper" height={84} prog={prog} frame={one} finished={one} glow={glow} scaffold={false} position={[-200, 0, -190]} rotation={2.8} />
+        </>
+      )}
     </group>
   );
 }

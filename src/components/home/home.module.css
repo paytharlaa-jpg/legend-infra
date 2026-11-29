@@ -577,3 +577,48 @@
   .hudBR { display: none; }
   .cross { display: none; }
 }
+
+/* time-lapse section HUD */
+.tlHud {
+  position: absolute;
+  top: 96px;
+  right: 28px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font: 600 13px/1.2 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  color: #f4ecdc;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+.tlHud strong {
+  color: #e6c77e;
+  font-size: 22px;
+}
+.tlRec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tlRec b {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e5483b;
+  animation: tlBlink 1.2s steps(2) infinite;
+}
+@keyframes tlBlink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (max-width: 560px) {
+  .tlHud {
+    top: 84px;
+    right: 16px;
+    font-size: 11px;
+  }
+}
