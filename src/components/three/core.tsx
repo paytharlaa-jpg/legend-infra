@@ -23,8 +23,8 @@ export function keys(p: number, k: [number, number][]) {
 }
 
 /* ───────────── scroll progress shared with WebGL ───────────── */
-export type Progress = { target: number; p: number; time: number; mx: number; my: number };
-export const newProgress = (): Progress => ({ target: 0, p: 0, time: 0, mx: 0, my: 0 });
+export type Progress = { target: number; p: number; time: number; mx: number; my: number; alt: number; heading: number };
+export const newProgress = (): Progress => ({ target: 0, p: 0, time: 0, mx: 0, my: 0, alt: 0, heading: 0 });
 
 /** Maps a section's scroll range (top→top … bottom→bottom) into progress.target. */
 export function useSectionProgress(ref: RefObject<HTMLElement | null>, prog: Progress, start = "top top", end = "bottom bottom") {

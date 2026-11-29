@@ -27,6 +27,11 @@ export default function Hero() {
   const outro = useRef<HTMLDivElement>(null);
   const chs = useRef<(HTMLDivElement | null)[]>([]);
   const bar = useRef<HTMLDivElement>(null);
+  const hud = useRef<HTMLDivElement>(null);
+  const clock = useRef<HTMLSpanElement>(null);
+  const alt = useRef<HTMLSpanElement>(null);
+  const hdg = useRef<HTMLSpanElement>(null);
+  const batt = useRef<HTMLDivElement>(null);
   const handoff = useRef<HTMLDivElement>(null);
   useSectionProgress(root, prog);
 
@@ -57,6 +62,17 @@ export default function Hero() {
       set(outro.current, oo, (1 - oo) * 60);
       if (outro.current) outro.current.style.pointerEvents = oo > 0.5 ? "auto" : "none";
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+      // drone HUD: fades in after the intro, out before the hand-off
+      if (hud.current) {
+        const ho = Math.min(map(p, 0.015, 0.05), 1 - map(p, 0.93, 0.965));
+        hud.current.style.opacity = String(ho);
+        hud.current.style.visibility = ho < 0.002 ? "hidden" : "visible";
+      }
+      const mins = Math.round(340 + p * (1260 - 340)); // 05:40 → 21:00
+      if (clock.current) clock.current.textContent = `${String(Math.floor(mins / 60)).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
+      if (alt.current) alt.current.textContent = String(Math.max(0, Math.round(prog.alt)));
+      if (hdg.current) hdg.current.textContent = String(Math.round((prog.heading + 360) % 360)).padStart(3, "0");
+      if (batt.current) batt.current.style.transform = `scaleX(${1 - p * 0.62})`;
     };
     gsap.ticker.add(tick);
     return () => gsap.ticker.remove(tick);
@@ -109,6 +125,38 @@ export default function Hero() {
         </div>
 
         <HandoffFrame frameRef={handoff} style={{ opacity: 0, visibility: "hidden", zIndex: 7 }} />
+
+        {/* drone camera HUD */}
+        <div ref={hud} className={s.hud} aria-hidden style={{ opacity: 0, visibility: "hidden" }}>
+          <i className={`${s.corner} ${s.tl}`} />
+          <i className={`${s.corner} ${s.tr}`} />
+          <i className={`${s.corner} ${s.bl}`} />
+          <i className={`${s.corner} ${s.br}`} />
+          <div className={s.hudTL}>
+            <span className={s.rec}>
+              <b /> REC
+            </span>
+            <span ref={clock}>05:40</span>
+          </div>
+          <div className={s.hudTR}>
+            <span>
+              ALT <strong ref={alt}>0</strong> M
+            </span>
+            <span>
+              HDG <strong ref={hdg}>000</strong>°
+            </span>
+          </div>
+          <div className={s.hudBR}>
+            <span>LEGEND INFRA · SITE LI-001</span>
+            <span className={s.batt}>
+              <span className={s.battBox}>
+                <div ref={batt} />
+              </span>
+              4K · 60
+            </span>
+          </div>
+          <div className={s.cross} />
+        </div>
 
         <div className={s.progress}>
           <div ref={bar} />

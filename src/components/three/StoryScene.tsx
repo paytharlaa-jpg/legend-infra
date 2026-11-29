@@ -12,6 +12,7 @@ import { ease, keys, lerp, map, type Progress } from "./core";
 import { RisingBuilding } from "./RisingBuilding";
 import { Prop, Vehicle, type PathFn } from "./parts";
 import { Ground as TexGround, Pile } from "./stage";
+import { Neighborhood } from "./Neighborhood";
 
 /* ───────── time of day ───────── */
 // [progress, zenith, horizon]
@@ -70,15 +71,18 @@ function Sky({ prog }: { prog: Progress }) {
     return g;
   }, []);
   const starMat = useRef<THREE.PointsMaterial>(null);
+  const dome = useRef<THREE.Group>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
   const hemi = useRef<THREE.HemisphereLight>(null);
   const tmp = useMemo(() => new THREE.Vector3(), []);
   useEffect(() => {
-    scene.fog = new THREE.Fog("#e4ecf2", 260, 1100);
+    scene.fog = new THREE.Fog("#e4ecf2", 420, 1700);
     return () => void (scene.fog = null);
   }, [scene]);
-  useFrame(() => {
+  useFrame((st) => {
     const p = prog.p;
+    // the sky travels with the drone so it never falls outside the view distance
+    if (dome.current) dome.current.position.copy(st.camera.position);
     skyAt(p, 1, mat.uniforms.top.value);
     skyAt(p, 2, mat.uniforms.bottom.value);
     (scene.fog as THREE.Fog).color.copy(mat.uniforms.bottom.value);
@@ -103,12 +107,14 @@ function Sky({ prog }: { prog: Progress }) {
   });
   return (
     <group>
+      <group ref={dome}>
       <mesh material={mat} renderOrder={-1}>
         <sphereGeometry args={[900, 32, 16]} />
       </mesh>
       <points geometry={stars}>
         <pointsMaterial ref={starMat} size={1.6} color="#fff3d6" transparent opacity={0} sizeAttenuation={false} fog={false} depthWrite={false} />
       </points>
+      </group>
       <hemisphereLight ref={hemi} args={["#cfe0ea", "#8a7356", 0.6]} />
       <directionalLight
         ref={sun}
@@ -128,16 +134,18 @@ function Sky({ prog }: { prog: Progress }) {
 
 /* ───────── camera storyboard ───────── */
 const SHOTS: [number, [number, number, number], [number, number, number]][] = [
-  [0.0, [150, 72, 175], [0, 8, 0]], // dawn aerial over the empty plot
-  [0.12, [-130, 9, 112], [-60, 4, 64]], // low on the road: truck arriving
+  [0.0, [430, 160, 540], [0, 10, 0]], // drone far out over the city
+  [0.07, [240, 96, 310], [0, 8, 10]], // flying in toward the plot
+  [0.14, [-150, 24, 146], [-60, 4, 64]], // low over the main road: truck arriving
   [0.235, [-74, 13, 70], [-36, 4, 30]], // truck reverses in
-  [0.3, [-62, 15, 62], [-35, 4, 28]], // excavator loading the truck (held close)
-  [0.38, [64, 18, 96], [14, 2, 22]], // mixer and the fresh slab
-  [0.55, [-86, 46, 92], [0, 26, 0]], // frame climbing
-  [0.72, [96, 88, 46], [0, 44, 0]], // high orbit above the scaffold
-  [0.86, [118, 30, 122], [0, 34, 0]], // golden hour facade
-  [1.0, [-44, 5, 134], [0, 40, 0]], // night: low hero shot
+  [0.3, [-62, 15, 62], [-35, 4, 28]], // at the excavator
+  [0.4, [72, 30, 112], [14, 2, 22]], // over the fresh slab
+  [0.55, [-92, 54, 102], [0, 26, 0]], // frame climbing
+  [0.72, [112, 102, 62], [0, 44, 0]], // high orbit above the scaffold
+  [0.86, [132, 38, 142], [0, 34, 0]], // golden hour facade
+  [1.0, [-44, 6, 134], [0, 40, 0]], // night: low hero shot
 ];
+/** Drone camera: follows the storyboard, banks into turns and hovers slightly like real aerial footage. */
 function Rig({ prog }: { prog: Progress }) {
   const { camera, size } = useThree();
   const c = useMemo(
@@ -149,7 +157,10 @@ function Rig({ prog }: { prog: Progress }) {
   );
   const P = useMemo(() => new THREE.Vector3(), []);
   const T = useMemo(() => new THREE.Vector3(), []);
-  useFrame(() => {
+  const last = useMemo(() => new THREE.Vector3(), []);
+  const right = useMemo(() => new THREE.Vector3(), []);
+  const roll = useRef(0);
+  useFrame((st, dt) => {
     const p = prog.p;
     let i = 1;
     while (i < SHOTS.length - 1 && p > SHOTS[i][0]) i++;
@@ -158,10 +169,23 @@ function Rig({ prog }: { prog: Progress }) {
     c.pos.getPoint(u, P);
     c.tgt.getPoint(u, T);
     if (size.width / size.height < 1) P.sub(T).multiplyScalar(1 + (1 - size.width / size.height) * 1.1).add(T);
-    P.x += prog.mx * 2.5;
-    P.y += prog.my * 1.5;
+    // hover: a drone never sits perfectly still
+    const t = st.clock.elapsedTime;
+    P.x += Math.sin(t * 0.7) * 0.35 + prog.mx * 2.5;
+    P.y += Math.sin(t * 1.3) * 0.3 + prog.my * 1.5;
+    P.z += Math.cos(t * 0.55) * 0.3;
+    // bank into sideways movement
+    right.setFromMatrixColumn(camera.matrixWorld, 0);
+    const lateral = last.lengthSq() ? P.clone().sub(last).dot(right) : 0;
+    last.copy(P);
+    const target = THREE.MathUtils.clamp(-lateral * 0.06, -0.14, 0.14);
+    roll.current += (target - roll.current) * Math.min(1, dt * 3);
     camera.position.copy(P);
     camera.lookAt(T);
+    camera.rotateZ(roll.current);
+    // telemetry for the on-screen drone HUD
+    prog.alt = P.y;
+    prog.heading = (Math.atan2(T.x - P.x, -(T.z - P.z)) * 180) / Math.PI;
   });
   return null;
 }
@@ -335,7 +359,8 @@ export default function StoryScene({ prog }: { prog: Progress }) {
       <Sky prog={prog} />
       <Rig prog={prog} />
       <TexGround size={3000} kind="dirt" tile={18} />
-      <TexGround w={1200} h={16} kind="asphalt" tile={12} position={[0, 0.06, 70]} />
+      <TexGround w={1240} h={16} kind="asphalt" tile={12} position={[0, 0.06, 70]} />
+      <Neighborhood prog={prog} night={night} />
       <Hoarding />
       <StreetLights prog={prog} />
       <Foundation prog={prog} />
