@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Source_Sans_3 } from "next/font/google";
-import { SITE } from "@/lib/site";
+import { Cinzel, Jost } from "next/font/google";
+import { SITE, addressOneLine } from "@/lib/site";
 import "./globals.css";
 
-const display = Bebas_Neue({
+// Cinzel matches the Roman serif of the Legend wordmark; Jost echoes the geometric "INFRA" label.
+const display = Cinzel({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
   variable: "--f-display",
   display: "swap",
 });
-const sans = Source_Sans_3({
+const sans = Jost({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--f-sans",
   display: "swap",
 });
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     images: ["/images/og-image.jpg"],
     type: "website",
   },
+  other: { "business:contact_data:street_address": addressOneLine, "business:contact_data:email": SITE.email, "business:contact_data:phone_number": SITE.phoneDisplay },
 };
 
 export const viewport: Viewport = {

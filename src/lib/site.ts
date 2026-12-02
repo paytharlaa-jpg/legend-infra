@@ -1,13 +1,30 @@
 export const SITE = {
   name: "Legend Infra",
+  group: "Legend Group",
   tagline: "We build legends. End to end.",
   description:
     "Legend Infra constructs residential and commercial buildings end to end — from the first survey peg to the final key handover.",
-  whatsapp: "919849401100",
-  phoneDisplay: "+91 98494 01100",
-  email: "mmdecorsolutions@gmail.com",
+  contactPerson: "Zaheer Ahmed",
+  whatsapp: "919100001986",
+  phoneDisplay: "+91 91000 01986",
+  phoneLink: "+919100001986",
+  email: "info@legendinfra.com",
+  address: {
+    lines: ["Building #10, Sky View, 2nd Floor", "Raidurgam, Hi Tec City, Gachibowli", "Hyderabad, Telangana 500081", "India"],
+    locality: "Hyderabad",
+    region: "Telangana",
+    postalCode: "500081",
+    country: "IN",
+    street: "Building #10, Sky View, 2nd Floor, Raidurgam, Hi Tec City, Gachibowli",
+  },
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Sky View, Raidurgam, HITEC City, Gachibowli, Hyderabad, Telangana 500081"),
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 };
+
+/** The office address on one line, for meta tags and plain-text use. */
+export const addressOneLine = SITE.address.lines.join(", ");
 
 export const NAV = [
   { href: "/", label: "Home" },

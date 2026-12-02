@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NAV, SITE, waLink } from "@/lib/site";
 import { MODEL_CREDITS } from "@/lib/credits";
-import { Logo } from "./Logo";
+import { LogoStack } from "./Logo";
 import s from "./layout.module.css";
 
 export default function Footer() {
@@ -24,8 +24,12 @@ export default function Footer() {
         </div>
         <div className={s.footGrid}>
           <div>
-            <Logo light />
+            <LogoStack width={190} />
             <p className={s.footNote}>{SITE.description}</p>
+            <div className={s.groupMark}>
+              <LogoStack group width={104} />
+              <span>A {SITE.group} company</span>
+            </div>
           </div>
           <div>
             <p className="eyebrow">Explore</p>
@@ -40,13 +44,25 @@ export default function Footer() {
           <div>
             <p className="eyebrow">Contact</p>
             <ul>
+              <li>{SITE.contactPerson}</li>
               <li>
-                <a href={waLink()} target="_blank" rel="noreferrer">{SITE.phoneDisplay}</a>
+                <a href={`tel:${SITE.phoneLink}`}>{SITE.phoneDisplay}</a>
+              </li>
+              <li>
+                <a href={waLink()} target="_blank" rel="noreferrer">WhatsApp</a>
               </li>
               <li>
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </li>
             </ul>
+            <p className="eyebrow" style={{ marginTop: 28 }}>Office</p>
+            <address className={s.address}>
+              <a href={SITE.mapsUrl} target="_blank" rel="noreferrer">
+                {SITE.address.lines.map((l) => (
+                  <span key={l}>{l}</span>
+                ))}
+              </a>
+            </address>
           </div>
         </div>
       </div>

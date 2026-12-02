@@ -90,16 +90,25 @@ export default function Header() {
           </nav>
           <div className={s.menuSide}>
             <div data-mf>
-              <p className="eyebrow">WhatsApp</p>
+              <p className="eyebrow">Call or WhatsApp</p>
               <a href={waLink()} target="_blank" rel="noreferrer">{SITE.phoneDisplay}</a>
+              <p style={{ opacity: 0.6 }}>{SITE.contactPerson}</p>
             </div>
             <div data-mf>
               <p className="eyebrow">Email</p>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </div>
             <div data-mf>
-              <p className="eyebrow">We build</p>
-              <p>Residential & commercial buildings — end to end.</p>
+              <p className="eyebrow">Office</p>
+              <address style={{ fontStyle: "normal", lineHeight: 1.7 }}>
+                <a href={SITE.mapsUrl} target="_blank" rel="noreferrer">
+                  {SITE.address.lines.map((l) => (
+                    <span key={l} style={{ display: "block" }}>
+                      {l}
+                    </span>
+                  ))}
+                </a>
+              </address>
             </div>
           </div>
         </div>

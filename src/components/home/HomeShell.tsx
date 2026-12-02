@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -63,6 +64,7 @@ export default function HomeShell() {
       {!gone && (
         <div ref={el} className={s.loader} aria-live="polite">
           <div className={s.inner}>
+            <Image src="/logos/mark.webp" alt="" aria-hidden width={512} height={213} className={s.mark} data-l priority />
             <div className={s.word}>
               <span data-l>Legend</span>
               <span data-l className={s.gold}>

@@ -1,16 +1,40 @@
-/** Placeholder wordmark until the final logo is supplied. Swap the SVG/text here. */
+import Image from "next/image";
+import { SITE } from "@/lib/site";
+import s from "./logo.module.css";
+
+/**
+ * Brand marks.
+ * `Logo` is the horizontal lockup used in tight bars (header): the sunburst mark beside the
+ * wordmark, set in the same Roman serif as the supplied artwork so "INFRA" stays legible small.
+ * `LogoStack` is the supplied artwork itself, for places with room (footer, loader).
+ */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 12, color: light ? "var(--ivory)" : "inherit" }}>
-      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden>
-        <rect x="1" y="1" width="38" height="38" rx="2" fill="none" stroke="#c9a24b" strokeWidth="2" />
-        <path d="M11 8v24h18" fill="none" stroke="#c9a24b" strokeWidth="3.2" />
-        <path d="M18 8v17M24 14v11" stroke="currentColor" strokeWidth="2.2" />
-      </svg>
-      <span style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-        <span style={{ fontFamily: "var(--font-display)", fontSize: 24, letterSpacing: "0.02em", fontWeight: 500 }}>Legend</span>
-        <span style={{ fontSize: 9.5, letterSpacing: "0.42em", fontWeight: 700, color: "#c9a24b", marginTop: 3 }}>INFRA</span>
+    <span className={`${s.lockup} ${light ? s.light : ""}`}>
+      <Image src="/logos/mark.webp" alt="" aria-hidden width={512} height={213} className={s.mark} priority />
+      <span className={s.words}>
+        <span className={s.legend}>Legend</span>
+        <span className={s.sub}>
+          <i />
+          Infra
+          <i />
+        </span>
       </span>
     </span>
+  );
+}
+
+/** The full supplied lockup. `group` switches to the Legend Group mark. */
+export function LogoStack({ group = false, width = 220, className }: { group?: boolean; width?: number; className?: string }) {
+  const src = group ? "/logos/legend-group.webp" : "/logos/legend-infra.webp";
+  return (
+    <Image
+      src={src}
+      alt={group ? SITE.group : SITE.name}
+      width={900}
+      height={group ? 611 : 614}
+      style={{ width, height: "auto" }}
+      className={className}
+    />
   );
 }

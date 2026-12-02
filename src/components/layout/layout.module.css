@@ -136,7 +136,7 @@
 .menuLink {
   overflow: hidden;
   font-family: var(--font-display);
-  font-size: clamp(36px, 5.6vh, 68px);
+  font-size: clamp(22px, 3.47vh, 42px);
   line-height: 1.08;
 }
 .menuLink span {
@@ -159,6 +159,11 @@
   display: grid;
   gap: 28px;
   font-size: 18px;
+}
+/* .eyebrow is inline-flex, so its value would sit on the same line without this */
+.menuSide :global(.eyebrow) {
+  display: flex;
+  margin-bottom: 10px;
 }
 .menuSide a:hover {
   color: var(--gold-light);
@@ -217,8 +222,8 @@
 }
 .wordmark {
   font-family: var(--font-display);
-  font-size: 15vw;
-  line-height: 0.8;
+  font-size: clamp(40px, 7.6vw, 160px);
+  line-height: 1.05;
   white-space: nowrap;
   text-align: center;
   margin-top: 60px;
@@ -296,8 +301,8 @@
 }
 .loaderWord {
   font-family: var(--font-display);
-  font-size: clamp(48px, 9vw, 140px);
-  line-height: 1;
+  font-size: clamp(27px, 5.04vw, 78px);
+  line-height: 1.05;
   display: flex;
   justify-content: center;
   overflow: hidden;
@@ -335,4 +340,30 @@
   letter-spacing: 0.2em;
   color: rgba(251, 248, 241, 0.5);
   font-variant-numeric: tabular-nums;
+}
+
+/* footer: group endorsement + office address */
+.groupMark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-light);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 241, 0.55);
+}
+.address {
+  margin-top: 18px;
+  font-style: normal;
+  line-height: 1.75;
+  color: rgba(251, 248, 241, 0.75);
+}
+.address span {
+  display: block;
+}
+.address a:hover {
+  color: var(--gold-light);
 }

@@ -21,6 +21,10 @@ export default async function Contact() {
       </div>
       <div className={`container ${s.contactGrid}`}>
         <div className={s.channels} data-reveal="stagger">
+          <a className={s.channel} href={`tel:${SITE.phoneLink}`}>
+            <span className="eyebrow">Call {SITE.contactPerson}</span>
+            <strong>{SITE.phoneDisplay}</strong>
+          </a>
           <a className={s.channel} href={waLink()} target="_blank" rel="noreferrer">
             <span className="eyebrow">WhatsApp</span>
             <strong>{SITE.phoneDisplay}</strong>
@@ -28,6 +32,16 @@ export default async function Contact() {
           <a className={s.channel} href={`mailto:${SITE.email}`}>
             <span className="eyebrow">Email</span>
             <strong>{SITE.email}</strong>
+          </a>
+          <a className={s.channel} href={SITE.mapsUrl} target="_blank" rel="noreferrer">
+            <span className="eyebrow">Office</span>
+            <address style={{ fontStyle: "normal", lineHeight: 1.7 }}>
+              {SITE.address.lines.map((l) => (
+                <span key={l} style={{ display: "block" }}>
+                  {l}
+                </span>
+              ))}
+            </address>
           </a>
           <div className={s.channel}>
             <span className="eyebrow">Response</span>

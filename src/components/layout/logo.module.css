@@ -1,0 +1,63 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+}
+.light {
+  color: var(--ivory);
+}
+.mark {
+  width: 46px;
+  height: auto;
+  flex: none;
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.legend {
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.light .legend {
+  color: var(--gold-light);
+}
+/* the rule-and-label under the wordmark, as in the supplied artwork */
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.sub i {
+  height: 1px;
+  flex: 1;
+  min-width: 8px;
+  background: currentColor;
+  opacity: 0.8;
+}
+@media (max-width: 560px) {
+  .mark {
+    width: 38px;
+  }
+  .legend {
+    font-size: 19px;
+  }
+  .sub {
+    font-size: 8px;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+}
