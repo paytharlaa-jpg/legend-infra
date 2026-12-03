@@ -11,22 +11,7 @@ import s from "./layout.module.css";
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
-  const last = useRef(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > 300 && y > last.current);
-      last.current = y;
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -54,9 +39,9 @@ export default function Header() {
 
   return (
     <>
-      <header className={`${s.header} ${hidden && !open ? s.hide : ""} ${scrolled ? s.scrolled : ""} ${open ? s.isOpen : ""}`}>
+      <header className={`${s.header} ${open ? s.isOpen : ""}`}>
         <Link href="/" className={s.brand} aria-label={`${SITE.name} home`}>
-          <Logo />
+          <Logo light />
         </Link>
         <nav className={s.navInline} aria-label="Primary">
           {NAV.slice(1, 5).map((n) => (
