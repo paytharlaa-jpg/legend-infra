@@ -7,7 +7,7 @@ export const SITE = {
   contactLabel: "Customer care",
   founded: "2010",
   whatsapp: "919100001975",
-  phoneDisplay: "+91 91000 01975",
+  phoneDisplay: "91. 0000 1975",
   phoneLink: "+919100001975",
   email: "info@legendinfra.com",
   address: {
