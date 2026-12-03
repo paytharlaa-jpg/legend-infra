@@ -26,8 +26,8 @@ const ld = {
   },
   contactPoint: {
     "@type": "ContactPoint",
-    contactType: "sales",
-    name: SITE.contactPerson,
+    contactType: "customer service",
+    name: SITE.contactLabel,
     telephone: SITE.phoneLink,
     email: SITE.email,
   },

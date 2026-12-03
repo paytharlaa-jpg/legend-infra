@@ -75,9 +75,8 @@ export default function Header() {
           </nav>
           <div className={s.menuSide}>
             <div data-mf>
-              <p className="eyebrow">Call or WhatsApp</p>
+              <p className="eyebrow">{SITE.contactLabel}</p>
               <a href={waLink()} target="_blank" rel="noreferrer">{SITE.phoneDisplay}</a>
-              <p style={{ opacity: 0.6 }}>{SITE.contactPerson}</p>
             </div>
             <div data-mf>
               <p className="eyebrow">Email</p>

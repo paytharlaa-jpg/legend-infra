@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { NAV, SITE, waLink } from "@/lib/site";
-import { MODEL_CREDITS } from "@/lib/credits";
 import { LogoStack } from "./Logo";
 import s from "./layout.module.css";
 
@@ -42,9 +41,8 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow">Contact</p>
+            <p className="eyebrow">{SITE.contactLabel}</p>
             <ul>
-              <li>{SITE.contactPerson}</li>
               <li>
                 <a href={`tel:${SITE.phoneLink}`}>{SITE.phoneDisplay}</a>
               </li>
@@ -70,28 +68,9 @@ export default function Footer() {
         <span data-parallax="0.08">Legend Infra</span>
       </div>
       <div className={`container ${s.legal}`}>
-        <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
+        <span>© {SITE.founded} {SITE.name}. All rights reserved.</span>
         <span>Residential · Commercial · Turnkey</span>
       </div>
-      <details className={`container ${s.legal}`} style={{ display: "block", paddingTop: 0 }}>
-        <summary style={{ cursor: "pointer" }}>3D model credits (CC BY 4.0)</summary>
-        <p style={{ marginTop: 10, lineHeight: 1.8 }}>
-          {MODEL_CREDITS.map((c, i) => (
-            <span key={c.uid}>
-              <a href={`https://sketchfab.com/3d-models/${c.uid}`} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
-                {c.name}
-              </a>{" "}
-              by {c.author}
-              {i < MODEL_CREDITS.length - 1 ? " · " : ""}
-            </span>
-          ))}
-          {" "}— licensed under{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
-            CC BY 4.0
-          </a>
-          , optimised for the web. Skies: Poly Haven (CC0).
-        </p>
-      </details>
     </footer>
   );
 }

@@ -4,10 +4,11 @@ export const SITE = {
   tagline: "We build legends. End to end.",
   description:
     "Legend Infra constructs residential and commercial buildings end to end — from the first survey peg to the final key handover.",
-  contactPerson: "Zaheer Ahmed",
-  whatsapp: "919100001986",
-  phoneDisplay: "+91 91000 01986",
-  phoneLink: "+919100001986",
+  contactLabel: "Customer care",
+  founded: "2010",
+  whatsapp: "919100001975",
+  phoneDisplay: "+91 91000 01975",
+  phoneLink: "+919100001975",
   email: "info@legendinfra.com",
   address: {
     lines: ["Building #10, Sky View, 2nd Floor", "Raidurgam, Hi Tec City, Gachibowli", "Hyderabad, Telangana 500081", "India"],

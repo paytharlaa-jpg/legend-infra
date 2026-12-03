@@ -22,7 +22,7 @@ export default async function Contact() {
       <div className={`container ${s.contactGrid}`}>
         <div className={s.channels} data-reveal="stagger">
           <a className={s.channel} href={`tel:${SITE.phoneLink}`}>
-            <span className="eyebrow">Call {SITE.contactPerson}</span>
+            <span className="eyebrow">{SITE.contactLabel}</span>
             <strong>{SITE.phoneDisplay}</strong>
           </a>
           <a className={s.channel} href={waLink()} target="_blank" rel="noreferrer">
