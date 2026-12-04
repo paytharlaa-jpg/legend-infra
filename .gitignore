@@ -40,6 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# next.js compiles next.config.ts to these at build time; they must never be committed
+*.next.config.ts
+*.next.config.compiled.js
+
 # raw 3D downloads (compressed copies live in public/models)
 /models/raw
 
